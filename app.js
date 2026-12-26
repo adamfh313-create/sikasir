@@ -9,14 +9,14 @@ const PREFIX_ID = "TRX";
 
 // Array of objects: daftar menu
 const DAFTAR_MENU = [
-  { nama: "Kopi Susu Gula Aren", kategori: "Kopi", harga: 20000, gambar: "img-menu/gulaaren.jpeg" },
-  { nama: "Americano", kategori: "Kopi", harga: 18000, gambar: "img-menu/americano.jpeg" },
-  { nama: "Caffe Latte", kategori: "Kopi", harga: 22000, gambar: "img-menu/caffelate.jpeg" },
-  { nama: "Cappuccino", kategori: "Kopi", harga: 22000, gambar: "img-menu/cappucino.jpeg" },
-  { nama: "Kentang Goreng", kategori: "Cemilan", harga: 15000, gambar: "img-menu/kentanggoreng.jpeg" },
-  { nama: "Roti Bakar Coklat", kategori: "Cemilan", harga: 16000, gambar: "img-menu/rotibakar.jpeg" },
-  { nama: "Pisang Goreng Keju", kategori: "Cemilan", harga: 17000, gambar: "img-menu/pisanggoreng.jpeg" },
-  { nama: "Dimsum Ayam", kategori: "Cemilan", harga: 20000, gambar: "img-menu/dimsum.jpeg" }
+  { nama: "Kopi Susu Gula Aren", kategori: "Kopi", harga: 20000, gambar: "gulaaren.jpeg" },
+  { nama: "Americano", kategori: "Kopi", harga: 18000, gambar: "americano.jpeg" },
+  { nama: "Caffe Latte", kategori: "Kopi", harga: 22000, gambar: "caffelate.jpeg" },
+  { nama: "Cappuccino", kategori: "Kopi", harga: 22000, gambar: "cappucino.jpeg" },
+  { nama: "Kentang Goreng", kategori: "Cemilan", harga: 15000, gambar: "kentanggoreng.jpeg" },
+  { nama: "Roti Bakar Coklat", kategori: "Cemilan", harga: 16000, gambar: "rotibakar.jpeg" },
+  { nama: "Pisang Goreng Keju", kategori: "Cemilan", harga: 17000, gambar: "pisanggoreng.jpeg" },
+  { nama: "Dimsum Ayam", kategori: "Cemilan", harga: 20000, gambar: "dimsum.jpeg" }
 ];
 
 // ===== 2. VARIABEL =====
