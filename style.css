@@ -327,3 +327,23 @@ td {
   padding: 6px 0;
   border-bottom: 1px solid var(--warna-garis);
 }
+
+/* ===== STRUK ===== */
+.btn-struk { background: var(--warna-utama); margin-right: 6px; }
+#struk { display: none; }
+
+@media print {
+  body { background: #ffffff; }
+  body > header, body > main { display: none; }
+  #struk {
+    display: block;
+    width: 72mm;
+    margin: 0 auto;
+    color: #000000;
+    font: 12px monospace;
+    text-align: center;
+  }
+  #struk div { display: flex; justify-content: space-between; gap: 8px; text-align: left; }
+  #struk span:last-child { text-align: right; }
+  #struk hr { border: 0; border-top: 1px dashed #000000; margin: 6px 0; }
+}

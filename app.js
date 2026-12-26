@@ -201,6 +201,7 @@ function buatTransaksi(id) {
   const hasil = hitungItems(keranjang);
   return {
     id: id,
+    waktu: new Date().toLocaleString("id-ID"),
     items: keranjang,
     jumlah: hasil.jumlah,
     subtotal: hasil.subtotal,
@@ -336,6 +337,7 @@ function showData() {
 
     const selAksi = document.createElement("td");
     selAksi.append(
+      buatTombol("Struk", "btn-struk", () => cetakStruk(data.id)),
       buatTombol("Edit", "btn-edit", () => editData(data.id)),
       buatTombol("Hapus", "btn-hapus", () => deleteData(data.id))
     );
@@ -365,6 +367,40 @@ function showData() {
   }
 
   tampilkanRingkasan();
+}
+
+// ===== STRUK =====
+function barisStruk(kiri, kanan) {
+  const baris = document.createElement("div");
+  for (const isi of [kiri, kanan]) {
+    const teks = document.createElement("span");
+    teks.textContent = isi;
+    baris.append(teks);
+  }
+  return baris;
+}
+
+function cetakStruk(id) {
+  const data = dataTransaksi[cariIndex(id)];
+  const struk = document.getElementById("struk");
+
+  struk.innerHTML = "<h3>SiKasir</h3><hr>";
+  struk.append(barisStruk("No", data.id), barisStruk("Waktu", data.waktu || "-"));
+  struk.append(document.createElement("hr"));
+
+  for (const item of data.items) {
+    struk.append(barisStruk(item.nama + " x" + item.qty, formatRupiah(item.harga * item.qty)));
+  }
+
+  struk.append(
+    document.createElement("hr"),
+    barisStruk("Subtotal", formatRupiah(data.subtotal)),
+    barisStruk("Diskon", formatRupiah(data.diskon)),
+    barisStruk("TOTAL", formatRupiah(data.total)),
+    document.createElement("hr"),
+    "Terima kasih!"
+  );
+  window.print();
 }
 
 // ===== 9. EDIT & HAPUS =====
@@ -404,7 +440,10 @@ function editData(id) {
 
 // UPDATE
 function updateData(id) {
-  dataTransaksi[cariIndex(id)] = buatTransaksi(id);
+  const index = cariIndex(id);
+  const waktuAwal = dataTransaksi[index].waktu;
+  dataTransaksi[index] = buatTransaksi(id);
+  dataTransaksi[index].waktu = waktuAwal; // tanggal pesanan tidak berubah
 }
 
 // DELETE
