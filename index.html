@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiKasir</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <img src="SiKasir.png" alt="Logo SiKasir" class="logo" width="100">    <div class="judul">
+      <h1>SiKasir</h1>
+      <p>Simple Cashier, Smarter Business.</p>
+    </div>
+  </header>
+
+  <main>
+       <!-- ===== RINGKASAN ===== -->
+    <section class="ringkasan">
+      <div class="kotak">
+        <span>Total Transaksi</span>
+        <strong id="total-transaksi">0</strong>
+      </div>
+      <div class="kotak">
+        <span>Total Item Terjual</span>
+        <strong id="total-item">0</strong>
+      </div>
+      <div class="kotak">
+        <span>Total Omzet</span>
+        <strong id="total-omzet">Rp0</strong>
+      </div>
+    </section>
+
+        <div class="baris-atas">
+      <!-- ===== DAFTAR MENU ===== -->
+      <section class="panel">
+        <h2>Menu Kopi</h2>
+        <div id="menu-kopi" class="grid-menu"></div>
+
+        <h2>Menu Cemilan</h2>
+        <div id="menu-cemilan" class="grid-menu"></div>
+      </section>
+
+      <!-- ===== FORM TRANSAKSI ===== -->
+      <section class="panel" id="panel-form">
+        <h2 id="judul-form">Tambah Transaksi</h2>
+
+        <form id="form-kasir" novalidate>
+          <label for="nama">Nama Menu</label>
+          <input type="text" id="nama" placeholder="Klik menu atau ketik">
+
+          <label for="kategori">Kategori</label>
+          <select id="kategori">
+            <option value="">-- Pilih Kategori --</option>
+            <option value="Kopi">Kopi</option>
+            <option value="Cemilan">Cemilan</option>
+          </select>
+
+          <label for="harga">Harga Satuan (Rp)</label>
+          <input type="number" id="harga" min="1">
+
+          <label for="qty">Jumlah (Qty)</label>
+          <div class="atur-qty">
+            <button type="button" id="btn-kurang" class="btn">−</button>
+            <input type="number" id="qty" min="1" value="1">
+            <button type="button" id="btn-tambah" class="btn">+</button>
+          </div>
+
+          <div class="preview">
+            <div><span>Subtotal</span><span id="preview-subtotal">Rp0</span></div>
+            <div><span>Diskon (10% jika ≥ 3 pcs)</span><span id="preview-diskon">Rp0</span></div>
+            <div class="besar"><span>Total</span><span id="preview-total">Rp0</span></div>
+            <button type="button" id="btn-keranjang" class="btn btn-keranjang">Tambah ke Keranjang</button>
+          <label>Keranjang</label>
+          <ul id="daftar-keranjang" class="keranjang"></ul>
+          </div>
+
+          <p id="pesan" class="pesan"></p>
+
+          <button type="submit" id="btn-simpan" class="btn btn-utama">Simpan Transaksi</button>
+          <button type="button" id="btn-batal" class="btn btn-batal" hidden>Batal Edit</button>
+        </form>
+      </section>
+    </div>
+
+        <!-- ===== DATA TRANSAKSI ===== -->
+    <section class="panel">
+      <h2>Data Transaksi</h2>
+
+      <div class="alat">
+        <input type="text" id="cari" placeholder="Cari nama menu atau ID...">
+        <select id="filter">
+          <option value="Semua">Semua</option>
+          <option value="Kopi">Kopi</option>
+          <option value="Cemilan">Cemilan</option>
+        </select>
+        <select id="urut">
+          <option value="terbaru">Terbaru</option>
+          <option value="nama">Nama A–Z</option>
+          <option value="tertinggi">Total Tertinggi</option>
+          <option value="terendah">Total Terendah</option>
+        </select>
+      </div>
+
+      <div class="bungkus-tabel">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Menu</th><th>Kategori</th><th>Harga</th><th>Qty</th>
+              <th>Subtotal</th><th>Diskon</th><th>Total</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-body"></tbody>
+        </table>
+      </div>
+      <p id="info-kosong" class="info-kosong"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
