@@ -8,15 +8,23 @@
 </head>
 <body>
 
+  <!-- ========================================
+       BAGIAN 1: HEADER (logo dan nama aplikasi)
+       ======================================== -->
   <header>
-    <img src="SiKasir.png" alt="Logo SiKasir" class="logo" width="100">    <div class="judul">
+    <img src="SiKasir.png" alt="Logo SiKasir" class="logo">
+    <div class="judul">
       <h1>SiKasir</h1>
       <p>Simple Cashier, Smarter Business.</p>
     </div>
   </header>
 
   <main>
-       <!-- ===== RINGKASAN ===== -->
+
+    <!-- ========================================
+         BAGIAN 2: RINGKASAN PENJUALAN
+         Angkanya diisi otomatis oleh app.js
+         ======================================== -->
     <section class="ringkasan">
       <div class="kotak">
         <span>Total Transaksi</span>
@@ -32,8 +40,12 @@
       </div>
     </section>
 
-        <div class="baris-atas">
-      <!-- ===== DAFTAR MENU ===== -->
+    <div class="baris-atas">
+
+      <!-- ========================================
+           BAGIAN 3: DAFTAR MENU (sebelah kiri)
+           Kartu menu dibuat otomatis oleh app.js
+           ======================================== -->
       <section class="panel">
         <h2>Menu Kopi</h2>
         <div id="menu-kopi" class="grid-menu"></div>
@@ -42,11 +54,17 @@
         <div id="menu-cemilan" class="grid-menu"></div>
       </section>
 
-      <!-- ===== FORM TRANSAKSI ===== -->
+      <!-- ========================================
+           BAGIAN 4: FORM TRANSAKSI (sebelah kanan)
+           ======================================== -->
       <section class="panel" id="panel-form">
         <h2 id="judul-form">Tambah Transaksi</h2>
 
         <form id="form-kasir" novalidate>
+
+          <!-- Langkah A: pilih item yang dibeli -->
+          <h3>1. Pilih Item</h3>
+
           <label for="nama">Nama Menu</label>
           <input type="text" id="nama" placeholder="Klik menu atau ketik">
 
@@ -67,15 +85,29 @@
             <button type="button" id="btn-tambah" class="btn">+</button>
           </div>
 
+          <button type="button" id="btn-keranjang" class="btn btn-keranjang">Tambah ke Keranjang</button>
+
+          <!-- Langkah B: cek isi keranjang dan totalnya -->
+          <h3>2. Keranjang</h3>
+          <ul id="daftar-keranjang" class="keranjang"></ul>
+
           <div class="preview">
             <div><span>Subtotal</span><span id="preview-subtotal">Rp0</span></div>
             <div><span>Diskon (10% jika ≥ 3 pcs)</span><span id="preview-diskon">Rp0</span></div>
             <div class="besar"><span>Total</span><span id="preview-total">Rp0</span></div>
-            <button type="button" id="btn-keranjang" class="btn btn-keranjang">Tambah ke Keranjang</button>
-          <label>Keranjang</label>
-          <ul id="daftar-keranjang" class="keranjang"></ul>
           </div>
 
+          <!-- Langkah C: pembayaran -->
+          <h3>3. Pembayaran</h3>
+
+          <label for="bayar">Uang Dibayar (Rp)</label>
+          <input type="number" id="bayar" min="0" placeholder="Contoh: 100000">
+
+          <div class="preview">
+            <div class="besar"><span>Kembalian</span><span id="preview-kembalian">Rp0</span></div>
+          </div>
+
+          <!-- Pesan berhasil atau error -->
           <p id="pesan" class="pesan"></p>
 
           <button type="submit" id="btn-simpan" class="btn btn-utama">Simpan Transaksi</button>
@@ -84,10 +116,13 @@
       </section>
     </div>
 
-        <!-- ===== DATA TRANSAKSI ===== -->
+    <!-- ========================================
+         BAGIAN 5: DATA TRANSAKSI (tabel)
+         ======================================== -->
     <section class="panel">
       <h2>Data Transaksi</h2>
 
+      <!-- Cari, filter, dan urutkan -->
       <div class="alat">
         <input type="text" id="cari" placeholder="Cari nama menu atau ID...">
         <select id="filter">
@@ -103,12 +138,22 @@
         </select>
       </div>
 
+      <!-- Isi tabel dibuat otomatis oleh app.js -->
       <div class="bungkus-tabel">
         <table>
           <thead>
             <tr>
-              <th>ID</th><th>Menu</th><th>Kategori</th><th>Harga</th><th>Qty</th>
-              <th>Subtotal</th><th>Diskon</th><th>Total</th><th>Aksi</th>
+              <th>ID</th>
+              <th>Menu</th>
+              <th>Kategori</th>
+              <th>Harga</th>
+              <th>Qty</th>
+              <th>Subtotal</th>
+              <th>Diskon</th>
+              <th>Total</th>
+              <th>Bayar</th>
+              <th>Kembalian</th>
+              <th>Aksi</th>
             </tr>
           </thead>
           <tbody id="tabel-body"></tbody>
@@ -118,6 +163,7 @@
     </section>
   </main>
 
+  <!-- Tempat struk, hanya terlihat saat dicetak -->
   <div id="struk"></div>
 
   <script src="app.js"></script>

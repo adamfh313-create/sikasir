@@ -9,14 +9,14 @@ const PREFIX_ID = "TRX";
 
 // Array of objects: daftar menu
 const DAFTAR_MENU = [
-  { nama: "Kopi Susu Gula Aren", kategori: "Kopi", harga: 20000, gambar: "gulaaren.jpeg" },
-  { nama: "Americano", kategori: "Kopi", harga: 18000, gambar: "americano.jpeg" },
-  { nama: "Caffe Latte", kategori: "Kopi", harga: 22000, gambar: "caffelate.jpeg" },
-  { nama: "Cappuccino", kategori: "Kopi", harga: 22000, gambar: "cappucino.jpeg" },
-  { nama: "Kentang Goreng", kategori: "Cemilan", harga: 15000, gambar: "kentanggoreng.jpeg" },
-  { nama: "Roti Bakar Coklat", kategori: "Cemilan", harga: 16000, gambar: "rotibakar.jpeg" },
-  { nama: "Pisang Goreng Keju", kategori: "Cemilan", harga: 17000, gambar: "pisanggoreng.jpeg" },
-  { nama: "Dimsum Ayam", kategori: "Cemilan", harga: 20000, gambar: "dimsum.jpeg" }
+  { nama: "Kopi Susu Gula Aren", kategori: "Kopi", harga: 20000, gambar: "img-menu/gulaaren.jpeg" },
+  { nama: "Americano", kategori: "Kopi", harga: 18000, gambar: "img-menu/americano.jpeg" },
+  { nama: "Caffe Latte", kategori: "Kopi", harga: 22000, gambar: "img-menu/caffelate.jpeg" },
+  { nama: "Cappuccino", kategori: "Kopi", harga: 22000, gambar: "img-menu/cappucino.jpeg" },
+  { nama: "Kentang Goreng", kategori: "Cemilan", harga: 15000, gambar: "img-menu/kentanggoreng.jpeg" },
+  { nama: "Roti Bakar Coklat", kategori: "Cemilan", harga: 16000, gambar: "img-menu/rotibakar.jpeg" },
+  { nama: "Pisang Goreng Keju", kategori: "Cemilan", harga: 17000, gambar: "img-menu/pisanggoreng.jpeg" },
+  { nama: "Dimsum Ayam", kategori: "Cemilan", harga: 20000, gambar: "img-menu/dimsum.jpeg" }
 ];
 
 // ===== 2. VARIABEL =====
@@ -30,9 +30,10 @@ const inputNama = document.getElementById("nama");
 const inputKategori = document.getElementById("kategori");
 const inputHarga = document.getElementById("harga");
 const inputQty = document.getElementById("qty");
+const inputBayar = document.getElementById("bayar");
 const teksPesan = document.getElementById("pesan");
 
-// ===== 4. FUNGSI MENU =====
+// ===== 4. FUNGSI BANTUAN =====
 
 // Mengubah 18000 menjadi Rp18.000
 function formatRupiah(angka) {
@@ -51,6 +52,18 @@ function tampilkanPesan(isi, jenis) {
   teksPesan.textContent = isi;
   teksPesan.className = "pesan " + jenis;
 }
+
+// Membuat tombol (Hapus, Edit, Struk)
+function buatTombol(teks, kelas, aksi) {
+  const tombol = document.createElement("button");
+  tombol.type = "button";
+  tombol.className = "btn " + kelas;
+  tombol.textContent = teks;
+  tombol.addEventListener("click", aksi);
+  return tombol;
+}
+
+// ===== 5. MENU =====
 
 // Mengisi form saat kartu menu diklik
 function isiFormDariMenu(menu) {
@@ -79,7 +92,7 @@ function tampilkanMenu() {
   }
 }
 
-// ===== 5. KERANJANG =====
+// ===== 6. KERANJANG =====
 
 // Merapikan nama: "  americano " -> "Americano"
 function rapikanNama(nama) {
@@ -101,7 +114,7 @@ function ubahQty(selisih) {
   inputQty.value = qtyBaru;
 }
 
-// Menghitung subtotal, diskon, dan total
+// Menghitung jumlah, subtotal, diskon, dan total
 function hitungItems(items) {
   let subtotal = 0;
   let jumlah = 0;
@@ -117,6 +130,21 @@ function hitungItems(items) {
   }
 
   return { jumlah, subtotal, diskon, total: subtotal - diskon };
+}
+
+// Menampilkan kembalian = uang dibayar - total
+function tampilkanKembalian() {
+  const total = hitungItems(keranjang).total;
+  const kembalian = Number(inputBayar.value) - total;
+  const teks = document.getElementById("preview-kembalian");
+
+  if (inputBayar.value === "") {
+    teks.textContent = "Rp0";
+  } else if (kembalian < 0) {
+    teks.textContent = "Kurang " + formatRupiah(-kembalian);
+  } else {
+    teks.textContent = formatRupiah(kembalian);
+  }
 }
 
 // Menampilkan isi keranjang dan perhitungannya
@@ -138,6 +166,7 @@ function tampilkanKeranjang() {
   document.getElementById("preview-subtotal").textContent = formatRupiah(hasil.subtotal);
   document.getElementById("preview-diskon").textContent = formatRupiah(hasil.diskon);
   document.getElementById("preview-total").textContent = formatRupiah(hasil.total);
+  tampilkanKembalian();
 }
 
 // Memasukkan item dari form ke keranjang
@@ -187,7 +216,7 @@ function hapusDariKeranjang(index) {
   tampilkanKeranjang();
 }
 
-// ===== 6. SIMPAN DATA =====
+// ===== 7. SIMPAN TRANSAKSI =====
 
 // Membuat ID otomatis: TRX001, TRX002, ...
 function buatId() {
@@ -199,6 +228,8 @@ function buatId() {
 // Menyusun object transaksi dari keranjang
 function buatTransaksi(id) {
   const hasil = hitungItems(keranjang);
+  const bayar = Number(inputBayar.value);
+
   return {
     id: id,
     waktu: new Date().toLocaleString("id-ID"),
@@ -206,7 +237,9 @@ function buatTransaksi(id) {
     jumlah: hasil.jumlah,
     subtotal: hasil.subtotal,
     diskon: hasil.diskon,
-    total: hasil.total
+    total: hasil.total,
+    bayar: bayar,
+    kembalian: bayar - hasil.total
   };
 }
 
@@ -217,7 +250,38 @@ function addData() {
   return transaksi.id;
 }
 
-// ===== 7. CARI, FILTER, URUTKAN =====
+// Saat tombol Simpan / Update ditekan
+function simpanTransaksi(event) {
+  event.preventDefault(); // cegah halaman reload
+
+  const total = hitungItems(keranjang).total;
+  const bayar = Number(inputBayar.value);
+
+  if (keranjang.length === 0) {
+    tampilkanPesan("Keranjang masih kosong.", "error");
+    return;
+  }
+  if (!Number.isInteger(bayar) || bayar < total) {
+    tampilkanPesan("Uang yang dibayar kurang atau tidak valid.", "error");
+    return;
+  }
+
+  let pesan;
+  if (idEdit === null) {
+    pesan = addData() + " berhasil disimpan.";
+  } else {
+    updateData(idEdit);
+    pesan = idEdit + " berhasil diperbarui.";
+  }
+  pesan += " Kembalian: " + formatRupiah(bayar - total);
+
+  resetForm();
+  simpanData();
+  showData();
+  tampilkanPesan(pesan, "sukses");
+}
+
+// ===== 8. CARI, FILTER, URUTKAN =====
 
 // SEARCH: cari berdasarkan ID atau nama item
 function searchData(daftar, kataKunci) {
@@ -278,23 +342,13 @@ function sortData(daftar, pilihan) {
   return salinan;
 }
 
-// ===== 8. TAMPILKAN DATA =====
+// ===== 9. TAMPILKAN DATA =====
 
 // Membuat satu sel tabel
 function buatSel(isi) {
   const sel = document.createElement("td");
   sel.textContent = isi;
   return sel;
-}
-
-// Membuat tombol Edit / Hapus
-function buatTombol(teks, kelas, aksi) {
-  const tombol = document.createElement("button");
-  tombol.type = "button";
-  tombol.className = "btn " + kelas;
-  tombol.textContent = teks;
-  tombol.addEventListener("click", aksi);
-  return tombol;
 }
 
 // Ringkasan di bagian atas
@@ -321,9 +375,7 @@ function showData() {
   const tabelBody = document.getElementById("tabel-body");
   tabelBody.innerHTML = "";
 
-  for (let i = 0; i < hasil.length; i++) {
-    const data = hasil[i];
-
+  for (const data of hasil) {
     const daftarItem = [];
     const daftarKategori = [];
     const daftarHarga = [];
@@ -342,6 +394,7 @@ function showData() {
       buatTombol("Hapus", "btn-hapus", () => deleteData(data.id))
     );
 
+    // Urutan sel harus sama dengan urutan judul kolom di index.html
     const baris = document.createElement("tr");
     baris.append(
       buatSel(data.id),
@@ -352,6 +405,8 @@ function showData() {
       buatSel(formatRupiah(data.subtotal)),
       buatSel(formatRupiah(data.diskon)),
       buatSel(formatRupiah(data.total)),
+      buatSel(formatRupiah(data.bayar || 0)),       // || 0 untuk data lama
+      buatSel(formatRupiah(data.kembalian || 0)),
       selAksi
     );
     tabelBody.append(baris);
@@ -369,7 +424,9 @@ function showData() {
   tampilkanRingkasan();
 }
 
-// ===== STRUK =====
+// ===== 10. STRUK =====
+
+// Satu baris struk: teks kiri dan teks kanan
 function barisStruk(kiri, kanan) {
   const baris = document.createElement("div");
   for (const isi of [kiri, kanan]) {
@@ -397,13 +454,15 @@ function cetakStruk(id) {
     barisStruk("Subtotal", formatRupiah(data.subtotal)),
     barisStruk("Diskon", formatRupiah(data.diskon)),
     barisStruk("TOTAL", formatRupiah(data.total)),
+    barisStruk("Bayar", formatRupiah(data.bayar || 0)),
+    barisStruk("Kembali", formatRupiah(data.kembalian || 0)),
     document.createElement("hr"),
     "Terima kasih!"
   );
   window.print();
 }
 
-// ===== 9. EDIT & HAPUS =====
+// ===== 11. EDIT & HAPUS =====
 
 // Mencari posisi data berdasarkan ID
 function cariIndex(id) {
@@ -427,6 +486,7 @@ function editData(id) {
   for (const item of data.items) {
     keranjang.push({ ...item });
   }
+  inputBayar.value = data.bayar || "";
 
   document.getElementById("judul-form").textContent = "Edit Transaksi " + id;
   document.getElementById("btn-simpan").textContent = "Update Transaksi";
@@ -472,40 +532,7 @@ function resetForm() {
   tampilkanKeranjang();
 }
 
-// Saat tombol Simpan / Update ditekan
-function simpanTransaksi(event) {
-  event.preventDefault(); // cegah halaman reload
-
-  if (keranjang.length === 0) {
-    tampilkanPesan("Keranjang masih kosong.", "error");
-    return;
-  }
-
-  let pesan;
-  if (idEdit === null) {
-    pesan = addData() + " berhasil disimpan.";
-  } else {
-    updateData(idEdit);
-    pesan = idEdit + " berhasil diperbarui.";
-  }
-
-  resetForm();
-  simpanData();
-  showData();
-  tampilkanPesan(pesan, "sukses");
-}
-
-// ===== 10. EVENT LISTENER =====
-document.getElementById("btn-kurang").addEventListener("click", () => ubahQty(-1));
-document.getElementById("btn-tambah").addEventListener("click", () => ubahQty(1));
-document.getElementById("btn-keranjang").addEventListener("click", tambahKeKeranjang);
-document.getElementById("form-kasir").addEventListener("submit", simpanTransaksi);
-document.getElementById("btn-batal").addEventListener("click", resetForm);
-document.getElementById("cari").addEventListener("input", showData);
-document.getElementById("filter").addEventListener("change", showData);
-document.getElementById("urut").addEventListener("change", showData);
-
-// ===== PENYIMPANAN DI BROWSER =====
+// ===== 12. PENYIMPANAN DI BROWSER =====
 function simpanData() {
   localStorage.setItem("sikasir", JSON.stringify({ dataTransaksi, nomorUrut }));
 }
@@ -517,6 +544,17 @@ function muatData() {
     nomorUrut = tersimpan.nomorUrut;
   }
 }
+
+// ===== 13. EVENT LISTENER =====
+document.getElementById("btn-kurang").addEventListener("click", () => ubahQty(-1));
+document.getElementById("btn-tambah").addEventListener("click", () => ubahQty(1));
+document.getElementById("btn-keranjang").addEventListener("click", tambahKeKeranjang);
+document.getElementById("form-kasir").addEventListener("submit", simpanTransaksi);
+document.getElementById("btn-batal").addEventListener("click", resetForm);
+inputBayar.addEventListener("input", tampilkanKembalian);
+document.getElementById("cari").addEventListener("input", showData);
+document.getElementById("filter").addEventListener("change", showData);
+document.getElementById("urut").addEventListener("change", showData);
 
 // ===== MULAI APLIKASI =====
 tampilkanMenu();
